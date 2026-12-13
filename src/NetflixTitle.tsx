@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './NetflixTitle.css';
 import netflixSound from './netflix-sound.mp3';
 import { useNavigate } from 'react-router-dom';
-import logoImage from '/Users/raishahaque/netflix_portfolio/src/images/Muhtasim Faiyaz Logo.png'; // Update with the path to your logo
+import logoImage from './images/Muhtasim Faiyaz Logo.png';
 
 const NetflixTitle = () => {
   const [isClicked, setIsClicked] = useState(false);
