@@ -13,6 +13,11 @@ export const getDatoCmsToken = (): string => {
     return token;
   }
 
+  // GitHub Pages uses the main portfolio token
+  if (hostname.endsWith('.github.io')) {
+    return process.env.REACT_APP_DATOCMS_ROR_TOKEN ?? '';
+  }
+
   // Production cases
   switch (hostname) {
     case 'ror.sumanthsamala.com':

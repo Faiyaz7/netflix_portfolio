@@ -100,6 +100,23 @@ Your feedback is valuable and helps make this project better for everyone. Thank
 
 ---
 
+## 🚀 Deploy to GitHub Pages
+
+This repository includes an automatic GitHub Pages deployment workflow.
+
+1. In GitHub, open **Settings → Secrets and variables → Actions**.
+2. Add `REACT_APP_DATOCMS_ROR_TOKEN` with your DatoCMS ROR token.
+3. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+4. Push this branch to GitHub or merge it into `main`. The site will deploy automatically.
+
+Your first deployment will be available at:
+
+`https://Faiyaz7.github.io/netflix_portfolio/`
+
+If you change the repository name or GitHub owner, update the `homepage` value in `package.json`.
+
+---
+
 ## 🌟 Acknowledgments
 
 - Thanks to [DatoCMS](https://www.datocms.com) for powering the dynamic content.
