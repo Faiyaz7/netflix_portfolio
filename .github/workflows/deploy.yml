@@ -32,7 +32,7 @@ jobs:
 
       - name: Build website
         env:
-          REACT_APP_DATOCMS_ROR_TOKEN: ${{ secrets.REACT_APP_DATOCMS_ROR_TOKEN }}
+          REACT_APP_DATOCMS_ROR_TOKEN: ${{ secrets.FAIYAZ_PORTFOLIO }}
           REACT_APP_DATOCMS_JAVA_TOKEN: ${{ secrets.REACT_APP_DATOCMS_JAVA_TOKEN }}
           REACT_APP_DATOCMS_FRONTEND_TOKEN: ${{ secrets.REACT_APP_DATOCMS_FRONTEND_TOKEN }}
           REACT_APP_DATOCMS_NODE_TOKEN: ${{ secrets.REACT_APP_DATOCMS_NODE_TOKEN }}

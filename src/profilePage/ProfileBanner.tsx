@@ -27,7 +27,7 @@ const ProfileBanner: React.FC = () => {
   }
 
   // Split the headline into name and role
-  const [name, role] = bannerData.headline.split(' - ');
+  const [name] = bannerData.headline.split(' - ');
 
   return (
     <div className="profile-banner">
