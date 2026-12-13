@@ -28,6 +28,10 @@ The new project starts with empty content. Add your own information and images; 
 | Music page / Music album | Music page text, genres, and album cards |
 | Places page / Place visited | Travel page text and place cards |
 | Recommendations page / Recommendation | Recommendations page text and cards |
+| Home page profile | Profile screen background GIF, row headings, and the cards attached to each row |
+| Home page card | Title, image, and destination page for a profile-screen card |
+
+For the Netflix-style profile screen, create a **Home page profile** for each profile key used by the site (`recruiter`, `developer`, `stalker`, `adventurer`). Upload a background GIF, set the two row headings, create **Home page card** records, then attach those cards to the profile's **Top Picks cards** or **Continue Watching cards** field. Use an internal page path such as `/projects` or `/contact-me` for each card's destination.
 
 ## Local development
 

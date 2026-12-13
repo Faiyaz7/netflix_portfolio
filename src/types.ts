@@ -7,6 +7,21 @@ export interface ProfileBanner {
   profileSummary: string;
 }
 
+export interface HomePageCard {
+  title: string | null;
+  destinationPath: string | null;
+  image: { url: string } | null;
+}
+
+export interface HomePageProfile {
+  profileKey: string | null;
+  backgroundGif: { url: string } | null;
+  topPicksHeading: string | null;
+  topPicksCards: HomePageCard[] | null;
+  continueWatchingHeading: string | null;
+  continueWatchingCards: HomePageCard[] | null;
+}
+
 export interface WorkPermit {
   visaStatus: string;
   expiryDate: string;
