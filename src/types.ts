@@ -9,7 +9,7 @@ export interface ProfileBanner {
 
 export interface WorkPermit {
   visaStatus: string;
-  expiryDate: Date;
+  expiryDate: string;
   summary: string;
   additionalInfo: string;
 }
@@ -19,7 +19,7 @@ export interface TimelineItem {
   name: string;
   title: string;
   techStack: string;
-  summaryPoints: string[];
+  summaryPoints: string;
   dateRange: string;
 }
 
@@ -27,7 +27,7 @@ export interface Project {
   title: string;
   description: string;
   techUsed: string;
-  image: { url: string };
+  image: { url: string } | null;
 }
 
 export interface Certification {
@@ -39,7 +39,7 @@ export interface Certification {
 }
 
 export interface ContactMe {
-  profilePicture: { url: string };
+  profilePicture: { url: string } | null;
   name: string;
   title: string;
   summary: string;
@@ -47,6 +47,8 @@ export interface ContactMe {
   linkedinLink: string;
   email: string;
   phoneNumber: string;
+  contactPrompt: string;
+  coffeeMessage: string;
 }
 
 export interface Skill { 
@@ -54,4 +56,56 @@ export interface Skill {
   category: string;
   description: string;
   icon: string;
+}
+
+export interface AboutPage {
+  heading: string;
+  body: string;
+}
+
+export interface PageIntroduction {
+  heading: string;
+  intro: string;
+}
+
+export interface BlogPost {
+  title: string;
+  platform: string;
+  link: string;
+  description: string;
+}
+
+export interface Book {
+  title: string;
+  author: string;
+  description: string;
+  cover: { url: string } | null;
+}
+
+export interface MusicPage {
+  quote: string;
+  genresHeading: string;
+  genres: string;
+  albumsHeading: string;
+}
+
+export interface MusicAlbum {
+  title: string;
+  artist: string;
+  image: { url: string } | null;
+}
+
+export interface PlaceVisited {
+  name: string;
+  location: string;
+  description: string;
+  image: { url: string } | null;
+}
+
+export interface Recommendation {
+  name: string;
+  role: string;
+  date: string;
+  body: string;
+  photo: { url: string } | null;
 }

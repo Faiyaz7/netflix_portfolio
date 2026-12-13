@@ -13,10 +13,9 @@ const GET_PROFILE_BANNER = `
 }
 `;
 
-export async function getProfileBanner(): Promise<ProfileBanner> {
+export async function getProfileBanner(): Promise<ProfileBanner | null> {
   try {
-    const data = await datoCMSClient.request<{ profileBanner: ProfileBanner }>(GET_PROFILE_BANNER);
-    console.log("🚀 ~ getProfileBanner ~ data:", data);
+    const data = await datoCMSClient.request<{ profileBanner: ProfileBanner | null }>(GET_PROFILE_BANNER);
     return data.profileBanner;
   } catch (err: any) {
     if (err.response?.errors) {

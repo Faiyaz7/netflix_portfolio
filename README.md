@@ -1,140 +1,64 @@
-## 🌟 Sumanth Samala's Netflix inspired Portfolio 🌟 - https://sumanthsamala.com/
+# Personal portfolio
 
-Welcome to my personal portfolio project! 🚀 This website showcases my work, skills, and experiences in web development. It's designed to be lightweight, customizable, and professional while maintaining an approachable style.
+A React portfolio hosted on GitHub Pages, with editable portfolio content managed in DatoCMS.
 
-Explore specific subdomains tailored to different tech stacks:
+## Edit the website content
 
-- 🌟 [java.sumanthsamala.com](https://java.sumanthsamala.com/) for Java Spring Boot-related work.
-- 🌟 [node.sumanthsamala.com](https://node.sumanthsamala.com/) for Node.js and backend development.
-- 🌟 [frontend.sumanthsamala.com](https://frontend.sumanthsamala.com/) for frontend development expertise.
-- 🌟 [ror.sumanthsamala.com](https://ror.sumanthsamala.com/) for Ruby on Rails projects.
+1. Sign in to the [DatoCMS dashboard](https://dashboard.datocms.com/).
+2. Open the **Faiyaz Portfolio** project.
+3. Use the content models in the left menu to add or edit your profile, projects, skills, experience, certifications, contact details, and page content.
+4. Publish your changes. The website reads published content directly from DatoCMS, so ordinary content edits do not require a code change or a new GitHub deployment.
 
-![Screenshot from 2024-12-08 19-19-06](https://github.com/user-attachments/assets/f8220485-16ec-48cf-8cb2-7853540c5724)
+The new project starts with empty content. Add your own information and images; content from the previous project was not imported.
 
----
+### Content models
 
-## ✨ Features
+| Model | What it edits |
+|---|---|
+| Profile banner | Headline, links, and summary on the profile page |
+| Contact details | Public contact card and contact text |
+| Work permit | Status, expiry date, and description |
+| Project | Portfolio project cards |
+| Skill | Skills grouped by category |
+| Work and education timeline | Work and education entries |
+| Certification | Certification cards |
+| About page | About heading and paragraphs |
+| Blog page / Blog post | Blog page text and post cards |
+| Reading page / Book | Reading page text and book cards |
+| Music page / Music album | Music page text, genres, and album cards |
+| Places page / Place visited | Travel page text and place cards |
+| Recommendations page / Recommendation | Recommendations page text and cards |
 
-- 🌍 **Dynamic Content**: Powered by [DatoCMS](https://www.datocms.com) for easy content management.
-- ⚡ **Fast & Responsive**: Built with modern web technologies for seamless performance.
-- 🎨 **Customizable**: Modular and easy to adapt to your own needs.
-- 📈 **Professional Yet Personal**: Highlights projects, skills, and achievements.
-- 🎨 It can support various por
+## Local development
 
----
-
-## 🛠️ Tech Stack
-
-This portfolio is built with love and:
-
-- ⚛️ **React** (Frontend)
-- ☁️ **AWS S3 & CloudFront** (Hosting and CDN)
-- 🖌️ **Tailwind CSS** (Styling)
-- 🛡️ **DatoCMS** (Content Management)
-- 🧩 **Other Cool Tools**: GitHub Actions
-
----
-
-## ⭐ Show Your Support
-
-If you find this project helpful or inspiring, give it a ⭐ on GitHub—it means the world to me! 🌟
-
-Happy coding! 💻✨
-
----
-
-## 📚 Getting Started
-
-Want to set this up locally? Follow these steps:
-
-1. **Clone the Repository**: Copy the repository to your local system.
-2. **Install Dependencies**: Use a package manager to install the required dependencies.
+Requires Node.js 18 or later.
 
 ```bash
-nvm install 18
-nvm use 18
-```
-
-After upgrading Node.js, clear your node_modules and reinstall:
-
-```bash
-rm -rf node_modules
-npm cache clean --force
-npm install
-```
-
-3. **Configure Environment Variables**: Create a `.env` file and set up the necessary API keys and configurations.
-4. **Run the Project**: Start the development server.
-
-```bash
+npm ci
 npm start
 ```
 
-5. **Visit the Local Server**: Open your browser and navigate to the local server URL.
-   ![alt text](image.png)
+For local development, create an untracked `.env.local` file containing a read-only DatoCMS Content Delivery API token:
 
----
+```text
+REACT_APP_DATOCMS_ROR_TOKEN=your_read_only_token
+```
 
-## 🤝 Contribution Guidelines
+Never commit or share the token.
 
-Contributions are welcome and appreciated! 🥳 To contribute:
+The DatoCMS project configuration is in `datocms.config.json`. Schema changes are tracked in `migrations/` and can be applied with:
 
-1. Fork the repository.
-2. Create a new branch for your feature or fix.
-3. Commit your changes with a descriptive message.
-4. Push your changes to your branch.
-5. Open a Pull Request. 🎉
+```bash
+npx datocms login
+npx datocms migrations:run
+```
 
----
+## Deployment
 
-## 🐛 Issues and Feature Requests
+GitHub Actions deploys the site to GitHub Pages when changes are merged to `main`.
 
-Found a bug? Have a feature in mind? 🤔 Feel free to raise an issue or suggest a feature!
+- The Pages source must be set to **GitHub Actions** in **Repository Settings → Pages**.
+- The repository Actions secret `FAIYAZ_PORTFOLIO` must contain a DatoCMS **read-only Content Delivery API token** for the **Faiyaz Portfolio** project.
+- The workflow maps that secret to `REACT_APP_DATOCMS_ROR_TOKEN` during the build. Do not put an API token in source code or share it in chat.
 
-1. Go to the **Issues** tab in the repository.
-2. Click **New Issue**.
-3. Provide a clear description of the bug or feature request.
-4. If applicable, include screenshots or steps to reproduce the issue.
-
-Your feedback is valuable and helps make this project better for everyone. Thank you for contributing!
-
----
-
-## 🚀 Deploy to GitHub Pages
-
-This repository includes an automatic GitHub Pages deployment workflow.
-
-1. In GitHub, open **Settings → Secrets and variables → Actions**.
-2. Add `REACT_APP_DATOCMS_ROR_TOKEN` with your DatoCMS ROR token.
-3. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-4. Push this branch to GitHub or merge it into `main`. The site will deploy automatically.
-
-Your first deployment will be available at:
-
-`https://Faiyaz7.github.io/netflix_portfolio/`
-
-If you change the repository name or GitHub owner, update the `homepage` value in `package.json`.
-
----
-
-## 🌟 Acknowledgments
-
-- Thanks to [DatoCMS](https://www.datocms.com) for powering the dynamic content.
-- Inspired by countless developers in the open-source community. 💻
-- Special shoutout to all contributors—you rock! 🤘
-
----
-
-## 📧 Contact Me
-
-- 💼 [Portfolio Website](https://sumanthsamala.com)
-- 📧 Email: [chintusamala96@gmail.com](mailto:chintusamala96@gmail.com)
-- 🔗 [LinkedIn](https://uk.linkedin.com/in/sumanth-samala-82431161)
-
----
-
-## 📜 License
-
-This project is licensed under the MIT License. Feel free to use it, modify it, and share it! 🌈
-
----
+The published site is available at <https://faiyaz7.github.io/netflix_portfolio/>.

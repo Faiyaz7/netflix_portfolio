@@ -15,11 +15,13 @@ const GET_CONTACT_ME = `
       linkedinLink
       email
       phoneNumber
+      contactPrompt
+      coffeeMessage
     }
   }
 `;
 
-export async function getContactMe(): Promise<ContactMe> {
-  const data = await datoCMSClient.request<{ contactMe: ContactMe }>(GET_CONTACT_ME);
+export async function getContactMe(): Promise<ContactMe | null> {
+  const data = await datoCMSClient.request<{ contactMe: ContactMe | null }>(GET_CONTACT_ME);
   return data.contactMe;
 }
