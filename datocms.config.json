@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "default": {
+      "siteId": "240497",
+      "logLevel": "NONE",
+      "migrations": {
+        "directory": "./migrations",
+        "modelApiKey": "schema_migration"
+      }
+    }
+  }
+}

@@ -1,22 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import './ProfileBanner.css';
 import PlayButton from '../components/PlayButton';
 import MoreInfoButton from '../components/MoreInfoButton';
 import { getProfileBanner } from '../queries/getProfileBanner';
-import { ProfileBanner as ProfileBannerType } from '../types';
+import { useDatoCMSData } from '../hooks/useDatoCMSData';
 
 const ProfileBanner: React.FC = () => {
-  const [bannerData, setBannerData] = useState<ProfileBannerType | null>(null);
-
-  useEffect(() => {
-    async function fetchData() {
-      const data = await getProfileBanner();
-      setBannerData(data);
-    }
-    fetchData();
-  }, []);
-
-  if (!bannerData) return <div>Loading...</div>;
+  const { data: bannerData, error, loading } = useDatoCMSData(getProfileBanner);
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div role="alert">Could not load profile content: {error}</div>;
+  if (!bannerData) return <div>Add your profile banner in DatoCMS.</div>;
 
   const handlePlayClick = () => {
     window.open(bannerData.resumeLink, '_blank');

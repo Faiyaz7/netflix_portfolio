@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import './Certifications.css';
 import { FaExternalLinkAlt, FaUniversity } from 'react-icons/fa';
 import { SiUdemy, SiCoursera, SiIeee } from 'react-icons/si';
-import { Certification } from '../types';
 import { getCertifications } from '../queries/getCertifications';
+import { useDatoCMSData } from '../hooks/useDatoCMSData';
 const iconData: { [key: string]: JSX.Element } = {
   'udemy': <SiUdemy />,
   'coursera': <SiCoursera />,
@@ -12,19 +12,10 @@ const iconData: { [key: string]: JSX.Element } = {
 }
 
 const Certifications: React.FC = () => {
-
-  const [certifications, setCertifications] = useState<Certification[]>([]);
-
-  useEffect(() => { 
-    async function fetchCertifications() {
-      const data = await getCertifications();
-      setCertifications(data);
-    }
-
-    fetchCertifications();
-  }, []);
-
-  if (certifications.length === 0) return <div>Loading...</div>;
+  const { data: certifications, error, loading } = useDatoCMSData(getCertifications);
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div role="alert">Could not load certifications: {error}</div>;
+  if (!certifications?.length) return <div>Add certifications in DatoCMS.</div>;
 
   return (
     <div className="certifications-container">

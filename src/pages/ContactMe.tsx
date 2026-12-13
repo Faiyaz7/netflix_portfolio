@@ -1,31 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import './ContactMe.css';
-import profilePic from '../images/sumanth.jpeg';
 import { FaEnvelope, FaPhoneAlt, FaCoffee, FaLinkedin } from 'react-icons/fa';
-import { ContactMe as IContactMe } from '../types';
 import { getContactMe } from '../queries/getContactMe';
+import { useDatoCMSData } from '../hooks/useDatoCMSData';
 
 const ContactMe: React.FC = () => {
-
-  const [userData, setUserData] = useState<IContactMe>()
-
-  useEffect(() => {
-    async function fetchUserData() {
-      const data = await getContactMe();
-      setUserData(data);
-    }
-
-    fetchUserData();
-  }, []);
-
-  if (!userData) return <div>Loading...</div>;
+  const { data: userData, error, loading } = useDatoCMSData(getContactMe);
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div role="alert">Could not load contact details: {error}</div>;
+  if (!userData) return <div>Add your contact details in DatoCMS.</div>;
 
   return (
     <div className="contact-container">
       <div className="linkedin-badge-custom">
-        <img src={profilePic} alt="Sumanth Samala" className="badge-avatar" />
+        {userData.profilePicture?.url && (
+          <img src={userData.profilePicture.url} alt={userData.name} className="badge-avatar" />
+        )}
         <div className="badge-content">
-          <h3 className="badge-name">{userData?.name}</h3>
+          <h3 className="badge-name">{userData.name}</h3>
           <p className="badge-title">{userData.title}</p>
           <p className="badge-description">
             {userData.summary}
@@ -42,7 +34,7 @@ const ContactMe: React.FC = () => {
         </div>
       </div>
       <div className="contact-header">
-        <p>I'm always up for a chat or a coffee! Feel free to reach out.</p>
+        {userData.contactPrompt && <p>{userData.contactPrompt}</p>}
       </div>
       <div className="contact-details">
         <div className="contact-item">
@@ -58,8 +50,8 @@ const ContactMe: React.FC = () => {
           </a>
         </div>
         <div className="contact-fun">
-          <p>Or catch up over a coffee ☕</p>
-          <FaCoffee className="coffee-icon" />
+          {userData.coffeeMessage && <p>{userData.coffeeMessage}</p>}
+          {userData.coffeeMessage && <FaCoffee className="coffee-icon" />}
         </div>
       </div>
     </div>
