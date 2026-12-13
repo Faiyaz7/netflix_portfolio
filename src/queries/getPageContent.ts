@@ -3,12 +3,43 @@ import {
   AboutPage,
   BlogPost,
   Book,
+  HomePageProfile,
   MusicAlbum,
   MusicPage,
   PageIntroduction,
   PlaceVisited,
   Recommendation,
 } from '../types';
+
+export async function getHomePageProfiles(): Promise<HomePageProfile[]> {
+  const data = await datoCMSClient.request<{ allHomePageProfiles: HomePageProfile[] }>(`
+    query {
+      allHomePageProfiles {
+        profileKey
+        backgroundGif {
+          url
+        }
+        topPicksHeading
+        topPicksCards {
+          title
+          destinationPath
+          image {
+            url
+          }
+        }
+        continueWatchingHeading
+        continueWatchingCards {
+          title
+          destinationPath
+          image {
+            url
+          }
+        }
+      }
+    }
+  `);
+  return data.allHomePageProfiles;
+}
 
 export async function getAboutPage(): Promise<AboutPage | null> {
   const data = await datoCMSClient.request<{ aboutPage: AboutPage | null }>(`
